@@ -32,8 +32,21 @@ Requirements:
 
 - Java 21
 - sbt 1.12.10
+- GNU Make for `make` shortcuts
 
 Common commands:
+
+```bash
+make compile
+make test
+make fmt
+make check
+make bloop
+```
+
+The Makefile keeps sbt boot, Ivy, and Coursier state inside the repository
+workspace so local shells and IDE imports use the same generated state. The
+underlying sbt commands are still available directly:
 
 ```bash
 sbt compile

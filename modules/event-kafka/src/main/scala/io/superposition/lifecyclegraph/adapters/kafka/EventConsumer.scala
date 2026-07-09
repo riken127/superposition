@@ -1,6 +1,6 @@
 package io.superposition.lifecyclegraph.adapters.kafka
 
-import io.superposition.lifecyclegraph.domain.LifecycleEvent
+import io.superposition.lifecyclegraph.engine.LifecycleEvent
 
 trait EventConsumer:
   def subscribe(

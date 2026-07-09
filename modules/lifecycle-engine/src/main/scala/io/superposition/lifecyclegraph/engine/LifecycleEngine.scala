@@ -1,12 +1,12 @@
 package io.superposition.lifecyclegraph.engine
 
-import io.superposition.lifecyclegraph.domain.EntityType
-import io.superposition.lifecyclegraph.domain.LifecycleEvent
-import io.superposition.lifecyclegraph.domain.ProcessedEvent
-import io.superposition.lifecyclegraph.domain.Snapshot
+import io.superposition.lifecyclegraph.graph.GraphEntityId
+import io.superposition.lifecyclegraph.graph.GraphEntityRef
 import io.superposition.lifecyclegraph.graph.GraphMutation
 import io.superposition.lifecyclegraph.graph.GraphMutationBatch
-import io.superposition.lifecyclegraph.graph.GraphNode
+import io.superposition.lifecyclegraph.graph.GraphProperties
+import io.superposition.lifecyclegraph.graph.GraphValue
+import io.superposition.lifecyclegraph.identity.EntityKindName
 
 final case class LifecycleDefinition(
     entityType: EntityType,
@@ -71,16 +71,19 @@ final class DefaultLifecycleEngine extends LifecycleEngine:
       version = current.fold(1L)(_.version + 1L),
       updatedAt = event.provenance.observedAt
     )
-    val node = GraphNode(
-      id = event.entityId,
-      entityType = event.entityType,
-      labels = transition.nodeLabels + event.entityType.value,
-      properties = snapshot.attributes + ("lifecycleState" -> snapshot.lifecycleState)
+    val nodeRef = GraphEntityRef(
+      kind = EntityKindName.unsafe(event.entityType.value),
+      id = GraphEntityId.unsafe(event.entityId.value)
+    )
+    val properties = GraphProperties(
+      snapshot.attributes.view.mapValues(GraphValue.Text.apply).toMap +
+        ("lifecycleState" -> GraphValue.Text(snapshot.lifecycleState)) +
+        ("labels" -> GraphValue.Text((transition.nodeLabels + event.entityType.value).toVector.sorted.mkString(",")))
     )
 
     LifecycleResult(
       snapshot = snapshot,
-      graphMutations = GraphMutationBatch(Vector(GraphMutation.UpsertNode(node))),
+      graphMutations = GraphMutationBatch(Vector(GraphMutation.UpsertNode(nodeRef, properties))),
       processedEvent = ProcessedEvent(event, snapshot)
     )
 
