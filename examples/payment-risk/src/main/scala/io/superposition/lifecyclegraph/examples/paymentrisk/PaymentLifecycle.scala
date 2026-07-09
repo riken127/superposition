@@ -1,12 +1,12 @@
 package io.superposition.lifecyclegraph.examples.paymentrisk
 
-import io.superposition.lifecyclegraph.domain.Actor
-import io.superposition.lifecyclegraph.domain.CorrelationId
-import io.superposition.lifecyclegraph.domain.EntityId
-import io.superposition.lifecyclegraph.domain.EntityType
-import io.superposition.lifecyclegraph.domain.EventId
-import io.superposition.lifecyclegraph.domain.LifecycleEvent
-import io.superposition.lifecyclegraph.domain.Provenance
+import io.superposition.lifecyclegraph.engine.Actor
+import io.superposition.lifecyclegraph.engine.CorrelationId
+import io.superposition.lifecyclegraph.engine.EntityId
+import io.superposition.lifecyclegraph.engine.EntityType
+import io.superposition.lifecyclegraph.engine.EventId
+import io.superposition.lifecyclegraph.engine.LifecycleEvent
+import io.superposition.lifecyclegraph.engine.Provenance
 import io.superposition.lifecyclegraph.engine.LifecycleDefinition
 import io.superposition.lifecyclegraph.engine.Transition
 

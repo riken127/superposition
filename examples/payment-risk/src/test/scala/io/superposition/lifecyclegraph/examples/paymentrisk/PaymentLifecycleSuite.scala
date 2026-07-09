@@ -1,7 +1,7 @@
 package io.superposition.lifecyclegraph.examples.paymentrisk
 
-import io.superposition.lifecyclegraph.domain.EntityId
-import io.superposition.lifecyclegraph.domain.EventId
+import io.superposition.lifecyclegraph.engine.EntityId
+import io.superposition.lifecyclegraph.engine.EventId
 import io.superposition.lifecyclegraph.engine.DefaultLifecycleEngine
 
 import java.time.Instant

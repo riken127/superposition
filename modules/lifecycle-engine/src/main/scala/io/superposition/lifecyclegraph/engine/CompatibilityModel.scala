@@ -1,13 +1,19 @@
-package io.superposition.lifecyclegraph.domain
+package io.superposition.lifecyclegraph.engine
 
 import java.time.Instant
 
-final case class EntityId(value: String) extends AnyVal
-final case class EntityType(value: String) extends AnyVal
-final case class EventId(value: String) extends AnyVal
-final case class CorrelationId(value: String) extends AnyVal
-final case class CausationId(value: String) extends AnyVal
-final case class Actor(value: String) extends AnyVal
+/**
+ * Compatibility event model used by the stringly demo lifecycle engine.
+ *
+ * The core domain now exposes the typed lifecycle model. These DTOs keep the older runtime/example
+ * modules working until they are migrated to typed events and snapshots.
+ */
+final case class EntityId(value: String)
+final case class EntityType(value: String)
+final case class EventId(value: String)
+final case class CorrelationId(value: String)
+final case class CausationId(value: String)
+final case class Actor(value: String)
 
 final case class Provenance(
     correlationId: CorrelationId,

@@ -9,4 +9,6 @@ enum CommonValidationReason extends ValidationReason:
   case InvalidFieldPath
   case InvalidSnapshotVersion
   case InvalidEventId
+  case InvalidRelationType
   case InvalidTimestamp
+  case InvalidTransitionName
