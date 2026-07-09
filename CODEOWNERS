@@ -1,0 +1,11 @@
+* @riken127
+
+/modules/core-domain/ @riken127
+/modules/lifecycle-engine/ @riken127
+/modules/graph-model/ @riken127
+/modules/graph-neo4j/ @riken127
+/modules/event-kafka/ @riken127
+/modules/grpc-server/ @riken127
+/examples/payment-risk/ @riken127
+/docs/ @riken127
+/infra/ @riken127

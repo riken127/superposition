@@ -1,0 +1,19 @@
+apiVersion: backstage.io/v1alpha1
+kind: Component
+metadata:
+  name: superposition
+  description: Lifecycle graph materialization engine.
+  annotations:
+    backstage.io/techdocs-ref: dir:.
+  tags:
+    - scala
+    - kafka
+    - neo4j
+    - grpc
+    - event-driven
+    - graph
+spec:
+  type: service
+  lifecycle: experimental
+  owner: riken127
+  system: lifecycle-graph
